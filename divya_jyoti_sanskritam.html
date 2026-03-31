@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divya Jyoti Sanskritam — Sanskrit & Vedic Learning Institute, Surat</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #E8730A;
+    --deep-saffron: #C45E00;
+    --gold: #D4A843;
+    --light-gold: #F5D98B;
+    --cream: #FBF5E8;
+    --deep-cream: #F0E6CC;
+    --ink: #1A1208;
+    --warm-brown: #3D2B0E;
+    --muted: #7A6040;
+    --white: #FFFDF7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.5;
+  }
+
+  /* ── MANDALA BG ── */
+  .mandala-bg {
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,168,67,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(251,245,232,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(212,168,67,0.25);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 14px;
+  }
+
+  .nav-emblem {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--saffron), var(--gold));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Tiro Devanagari Sanskrit', serif;
+    color: white;
+    font-size: 18px;
+    box-shadow: 0 4px 20px rgba(232,115,10,0.3);
+  }
+
+  .nav-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--warm-brown);
+    line-height: 1.2;
+  }
+
+  .nav-name span {
+    display: block;
+    font-size: 10px;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--warm-brown);
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--saffron); }
+
+  .nav-cta {
+    background: var(--saffron);
+    color: white !important;
+    padding: 10px 24px;
+    border-radius: 2px;
+    transition: background 0.3s !important;
+  }
+
+  .nav-cta:hover { background: var(--deep-saffron) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .eyebrow-line {
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+
+  .eyebrow-text {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--saffron);
+    font-weight: 500;
+  }
+
+  .hero-devanagari {
+    font-family: 'Tiro Devanagari Sanskrit', serif;
+    font-size: 68px;
+    line-height: 1.1;
+    color: var(--warm-brown);
+    margin-bottom: 8px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--warm-brown);
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--saffron);
+  }
+
+  .hero-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--muted);
+    border-left: 2px solid var(--gold);
+    padding-left: 20px;
+    margin-bottom: 10px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-quote-trans {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    padding-left: 22px;
+    margin-bottom: 44px;
+    animation: fadeUp 0.8s 0.35s ease both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 16px; align-items: center;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--saffron), var(--deep-saffron));
+    color: white;
+    padding: 16px 36px;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    border: none; cursor: pointer;
+    border-radius: 2px;
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 6px 30px rgba(232,115,10,0.35);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px rgba(232,115,10,0.45);
+  }
+
+  .btn-secondary {
+    color: var(--warm-brown);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+    transition: gap 0.3s;
+  }
+
+  .btn-secondary:hover { gap: 14px; }
+
+  .btn-secondary::after {
+    content: '→';
+    color: var(--saffron);
+  }
+
+  .hero-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-visual {
+    position: relative;
+    width: 440px; height: 560px;
+  }
+
+  /* Mandala rings */
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(212,168,67,0.3);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+  }
+
+  .ring-1 { width: 200px; height: 200px; border-color: rgba(212,168,67,0.5); animation: rotate 20s linear infinite; }
+  .ring-2 { width: 300px; height: 300px; animation: rotate 30s linear infinite reverse; }
+  .ring-3 { width: 400px; height: 400px; animation: rotate 40s linear infinite; }
+  .ring-4 { width: 500px; height: 500px; border-color: rgba(212,168,67,0.15); animation: rotate 50s linear infinite reverse; }
+
+  /* Dotted ring */
+  .ring-dotted {
+    position: absolute;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    background: radial-gradient(circle, rgba(232,115,10,0.08) 0%, transparent 65%);
+  }
+
+  .hero-om {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    font-family: 'Tiro Devanagari Sanskrit', serif;
+    font-size: 120px;
+    color: var(--saffron);
+    opacity: 0.15;
+    line-height: 1;
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  .hero-card {
+    position: absolute;
+    background: white;
+    border-radius: 4px;
+    padding: 18px 22px;
+    box-shadow: 0 20px 60px rgba(61,43,14,0.15);
+    border: 1px solid rgba(212,168,67,0.2);
+  }
+
+  .card-trust {
+    bottom: 60px; left: -20px;
+    animation: floatUp 3s ease-in-out infinite;
+  }
+
+  .card-trust .trust-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--saffron);
+    line-height: 1;
+  }
+
+  .card-trust .trust-label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .card-demo {
+    top: 80px; right: -30px;
+    display: flex; align-items: center; gap: 12px;
+    animation: floatUp 3s 1.5s ease-in-out infinite;
+  }
+
+  .demo-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--gold), var(--saffron));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 16px;
+  }
+
+  .demo-text { font-size: 13px; color: var(--warm-brown); line-height: 1.4; }
+  .demo-text strong { display: block; font-weight: 500; color: var(--saffron); }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    background: var(--warm-brown);
+    padding: 40px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stats-strip::before {
+    content: 'ॐ';
+    font-family: 'Tiro Devanagari Sanskrit', serif;
+    position: absolute;
+    font-size: 200px;
+    color: rgba(255,255,255,0.03);
+    right: 80px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--light-gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(245,217,139,0.6);
+    margin-top: 8px;
+  }
+
+  .stat-divider {
+    width: 1px; height: 50px;
+    background: rgba(212,168,67,0.3);
+  }
+
+  /* ── SECTION COMMONS ── */
+  .section-eyebrow {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .section-eyebrow span {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--saffron);
+    font-weight: 500;
+  }
+
+  .section-eyebrow::before, .section-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--gold), transparent);
+  }
+
+  .section-eyebrow::before { flex: 0; width: 30px; }
+  .section-eyebrow::after { background: linear-gradient(to left, transparent, var(--gold), transparent); }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--warm-brown);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 480px;
+  }
+
+  /* ── COURSES ── */
+  .courses {
+    padding: 100px 80px;
+    position: relative;
+  }
+
+  .courses-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .courses-header .section-eyebrow {
+    justify-content: center;
+  }
+
+  .courses-header .section-eyebrow::before { display: none; }
+  .courses-header .section-eyebrow::after { display: none; }
+
+  .courses-header .section-eyebrow {
+    margin-bottom: 16px;
+  }
+
+  .courses-header .section-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .divider-ornament {
+    display: flex; align-items: center; gap: 16px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .divider-ornament::before, .divider-ornament::after {
+    content: '';
+    width: 60px; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold));
+  }
+
+  .divider-ornament::after {
+    background: linear-gradient(to left, transparent, var(--gold));
+  }
+
+  .ornament-diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .course-card {
+    background: white;
+    border: 1px solid rgba(212,168,67,0.2);
+    border-radius: 4px;
+    padding: 36px 30px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    cursor: pointer;
+  }
+
+  .course-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--saffron), var(--gold));
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+
+  .course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(61,43,14,0.12);
+    border-color: rgba(212,168,67,0.5);
+  }
+
+  .course-card:hover::before { transform: scaleX(1); }
+
+  .course-icon {
+    font-family: 'Tiro Devanagari Sanskrit', serif;
+    font-size: 36px;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: block;
+    opacity: 0.8;
+  }
+
+  .course-tag {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--saffron);
+    margin-bottom: 10px;
+  }
+
+  .course-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--warm-brown);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .course-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .course-learn {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--saffron);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+    transition: gap 0.3s;
+  }
+
+  .course-learn:hover { gap: 14px; }
+  .course-learn::after { content: '→'; }
+
+  /* Featured course */
+  .course-card.featured {
+    background: linear-gradient(145deg, var(--warm-brown) 0%, #2A1A08 100%);
+    border-color: rgba(212,168,67,0.4);
+  }
+
+  .course-card.featured .course-tag { color: var(--light-gold); }
+  .course-card.featured .course-name { color: var(--light-gold); }
+  .course-card.featured .course-desc { color: rgba(245,217,139,0.6); }
+  .course-card.featured .course-learn { color: var(--gold); }
+  .course-card.featured .course-icon { color: var(--light-gold); }
+
+  /* ── BENEFITS ── */
+  .benefits {
+    padding: 100px 80px;
+    background: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .benefits-visual {
+    position: relative;
+    height: 500px;
+  }
+
+  .benefits-mandala {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,115,10,0.07) 0%, transparent 70%);
+    border: 1px solid rgba(212,168,67,0.2);
+  }
+
+  .benefits-mandala::before {
+    content: 'ॐ';
+    font-family: 'Tiro Devanagari Sanskrit', serif;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 100px;
+    color: var(--saffron);
+    opacity: 0.2;
+  }
+
+  .benefit-pill {
+    position: absolute;
+    background: white;
+    border: 1px solid rgba(212,168,67,0.3);
+    border-radius: 60px;
+    padding: 14px 22px;
+    display: flex; align-items: center; gap: 12px;
+    box-shadow: 0 10px 40px rgba(61,43,14,0.08);
+    animation: floatUp 3s ease-in-out infinite;
+    white-space: nowrap;
+  }
+
+  .benefit-pill:nth-child(2) { animation-delay: 0.5s; }
+  .benefit-pill:nth-child(3) { animation-delay: 1s; }
+  .benefit-pill:nth-child(4) { animation-delay: 1.5s; }
+  .benefit-pill:nth-child(5) { animation-delay: 2s; }
+
+  .pill-icon {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--saffron), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 14px; flex-shrink: 0;
+  }
+
+  .pill-text {
+    font-size: 13px;
+    color: var(--warm-brown);
+    font-weight: 400;
+  }
+
+  .pill-1 { top: 40px; left: 20px; }
+  .pill-2 { top: 120px; right: 0px; }
+  .pill-3 { top: 220px; left: -10px; }
+  .pill-4 { bottom: 140px; right: 10px; }
+  .pill-5 { bottom: 50px; left: 40px; }
+
+  .benefits-content .section-sub { margin-bottom: 40px; }
+
+  .benefits-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 20px;
+  }
+
+  .benefits-list li {
+    display: flex; align-items: flex-start; gap: 16px;
+    font-size: 15px;
+    color: var(--warm-brown);
+    line-height: 1.6;
+  }
+
+  .benefit-check {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--saffron), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 11px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ── METHOD ── */
+  .method {
+    padding: 100px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .method-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(212,168,67,0.2);
+    border: 1px solid rgba(212,168,67,0.2);
+  }
+
+  .method-item {
+    background: var(--cream);
+    padding: 48px 36px;
+    text-align: center;
+    transition: background 0.3s;
+  }
+
+  .method-item:hover { background: white; }
+
+  .method-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 300;
+    color: rgba(212,168,67,0.3);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .method-devanagari {
+    font-family: 'Tiro Devanagari Sanskrit', serif;
+    font-size: 28px;
+    color: var(--saffron);
+    margin-bottom: 10px;
+  }
+
+  .method-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--warm-brown);
+    margin-bottom: 12px;
+  }
+
+  .method-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── AUDIENCE ── */
+  .audience {
+    padding: 100px 80px;
+    background: var(--warm-brown);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .audience::before {
+    content: 'विद्या';
+    font-family: 'Tiro Devanagari Sanskrit', serif;
+    position: absolute;
+    font-size: 220px;
+    color: rgba(255,255,255,0.03);
+    right: 40px; bottom: -30px;
+    pointer-events: none;
+  }
+
+  .audience .section-title { color: var(--light-gold); }
+  .audience .section-sub { color: rgba(245,217,139,0.6); }
+
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .audience-card {
+    border: 1px solid rgba(212,168,67,0.25);
+    padding: 36px 24px;
+    border-radius: 4px;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .audience-card:hover {
+    background: rgba(212,168,67,0.1);
+    border-color: rgba(212,168,67,0.5);
+    transform: translateY(-4px);
+  }
+
+  .audience-icon {
+    font-size: 40px; margin-bottom: 16px;
+  }
+
+  .audience-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--light-gold);
+    margin-bottom: 10px;
+  }
+
+  .audience-desc {
+    font-size: 13px;
+    color: rgba(245,217,139,0.5);
+    line-height: 1.6;
+  }
+
+  /* ── TESTIMONIAL / TRUST ── */
+  .trust {
+    padding: 100px 80px;
+    background: white;
+    text-align: center;
+  }
+
+  .trust-badges {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 60px;
+    flex-wrap: wrap;
+  }
+
+  .trust-badge {
+    display: flex; align-items: center; gap: 14px;
+    padding: 20px 32px;
+    border: 1px solid rgba(212,168,67,0.3);
+    border-radius: 4px;
+    background: var(--cream);
+  }
+
+  .badge-icon {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--saffron), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 20px;
+  }
+
+  .badge-text {
+    text-align: left;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--warm-brown);
+    line-height: 1.3;
+  }
+
+  .badge-text span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 300;
+    margin-top: 2px;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 100px 80px;
+    background: linear-gradient(145deg, var(--saffron) 0%, var(--deep-saffron) 100%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: 'ॐ';
+    font-family: 'Tiro Devanagari Sanskrit', serif;
+    position: absolute;
+    font-size: 400px;
+    color: rgba(255,255,255,0.06);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .cta-section .section-title {
+    color: white;
+    font-size: 56px;
+    max-width: 700px;
+    margin: 0 auto 20px;
+  }
+
+  .cta-section .section-sub {
+    color: rgba(255,255,255,0.75);
+    max-width: 500px;
+    margin: 0 auto 48px;
+  }
+
+  .cta-devanagari {
+    font-family: 'Tiro Devanagari Sanskrit', serif;
+    font-size: 28px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 8px;
+  }
+
+  .cta-buttons {
+    display: flex; gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-white {
+    background: white;
+    color: var(--saffron);
+    padding: 16px 40px;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    border: none; cursor: pointer;
+    border-radius: 2px;
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 6px 30px rgba(0,0,0,0.15);
+  }
+
+  .btn-white:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  }
+
+  .btn-outline-white {
+    background: transparent;
+    color: white;
+    padding: 16px 40px;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.5);
+    cursor: pointer;
+    border-radius: 2px;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .btn-outline-white:hover {
+    border-color: white;
+    background: rgba(255,255,255,0.1);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 60px 80px 40px;
+    color: rgba(245,217,139,0.5);
+  }
+
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(212,168,67,0.15);
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+
+  .footer-brand .nav-emblem { margin-bottom: 12px; }
+
+  .footer-brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--light-gold);
+    margin-bottom: 8px;
+  }
+
+  .footer-tagline {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: rgba(245,217,139,0.4);
+    max-width: 260px;
+    line-height: 1.6;
+  }
+
+  .footer-contact { text-align: right; }
+
+  .footer-contact-title {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .footer-contact p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: rgba(245,217,139,0.5);
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .footer-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: rgba(212,168,67,0.4);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes rotate {
+    from { transform: translate(-50%,-50%) rotate(0deg); }
+    to   { transform: translate(-50%,-50%) rotate(360deg); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.12; transform: translate(-50%,-50%) scale(1); }
+    50%       { opacity: 0.2;  transform: translate(-50%,-50%) scale(1.05); }
+  }
+
+  @keyframes floatUp {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding-top: 80px; }
+    .hero-left { padding: 60px 24px 40px; }
+    .hero-devanagari { font-size: 48px; }
+    .hero-title { font-size: 36px; }
+    .hero-right { display: none; }
+    .stats-strip { padding: 40px 24px; flex-wrap: wrap; gap: 30px; }
+    .courses, .benefits, .method, .audience, .trust, .cta-section, footer { padding: 60px 24px; }
+    .courses-grid, .method-grid { grid-template-columns: 1fr; }
+    .benefits { grid-template-columns: 1fr; }
+    .benefits-visual { display: none; }
+    .audience-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-top { flex-direction: column; }
+    .footer-contact { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-emblem">ॐ</div>
+    <div class="nav-name">
+      Divya Jyoti Sanskritam
+      <span>Sanskrit & Vedic Institute · Surat</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#benefits">Benefits</a></li>
+    <li><a href="#method">Method</a></li>
+    <li><a href="#contact" class="nav-cta">Free Demo</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Sanskrit & Vedic Learning Institute · Surat, Gujarat</span>
+    </div>
+
+    <div class="hero-devanagari">दिव्य ज्योति</div>
+    <h1 class="hero-title">
+      Illuminate Your Mind<br>
+      with <em>Sacred Knowledge</em>
+    </h1>
+
+    <blockquote class="hero-quote">सा विद्या या विमुक्तये</blockquote>
+    <p class="hero-quote-trans">— That is knowledge which liberates</p>
+
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Book Free Demo Class</a>
+      <a href="#courses" class="btn-secondary">Explore Courses</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="ring ring-1"></div>
+      <div class="ring ring-2"></div>
+      <div class="ring ring-3"></div>
+      <div class="ring ring-4"></div>
+      <div class="ring-dotted"></div>
+      <div class="hero-om">ॐ</div>
+
+      <div class="hero-card card-trust">
+        <div class="trust-num">100+</div>
+        <div class="trust-label">Students Enrolled</div>
+      </div>
+
+      <div class="hero-card card-demo">
+        <div class="demo-icon">✦</div>
+        <div class="demo-text">
+          <strong>Free Demo Available</strong>
+          Experience before you enroll
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-num">100+</div>
+    <div class="stat-label">Students Taught</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num">6</div>
+    <div class="stat-label">Curated Courses</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num">∞</div>
+    <div class="stat-label">Vedic Wisdom</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num">1</div>
+    <div class="stat-label">Free Demo Class</div>
+  </div>
+</div>
+
+<!-- COURSES -->
+<section class="courses" id="courses">
+  <div class="courses-header reveal">
+    <p class="eyebrow-text" style="font-size:11px;letter-spacing:4px;color:var(--saffron);margin-bottom:14px;">Our Programs</p>
+    <div class="divider-ornament">
+      <div class="ornament-diamond"></div>
+    </div>
+    <h2 class="section-title" style="text-align:center;">Sacred Courses<br><em style="font-style:italic;font-size:0.85em;color:var(--muted);">Designed for Every Seeker</em></h2>
+  </div>
+
+  <div class="courses-grid">
+    <div class="course-card reveal">
+      <span class="course-icon">क</span>
+      <div class="course-tag">Foundation Level</div>
+      <div class="course-name">Basic Sanskrit</div>
+      <p class="course-desc">Start your journey with the alphabet, grammar, and simple sentences. Perfect for absolute beginners of all ages.</p>
+      <a href="#contact" class="course-learn">Enquire Now</a>
+    </div>
+
+    <div class="course-card featured reveal">
+      <span class="course-icon">वाक्</span>
+      <div class="course-tag">Most Popular</div>
+      <div class="course-name">Spoken Sanskrit</div>
+      <p class="course-desc">Bring Sanskrit to life! Learn to speak, converse, and express in the ancient language of the sages through practical daily practice.</p>
+      <a href="#contact" class="course-learn">Enquire Now</a>
+    </div>
+
+    <div class="course-card reveal">
+      <span class="course-icon">श्लो</span>
+      <div class="course-tag">Spiritual</div>
+      <div class="course-name">Shloka & Mantra Learning</div>
+      <p class="course-desc">Master sacred shlokas and mantras with correct pronunciation, meaning, and rhythm for spiritual upliftment.</p>
+      <a href="#contact" class="course-learn">Enquire Now</a>
+    </div>
+
+    <div class="course-card reveal">
+      <span class="course-icon">गीता</span>
+      <div class="course-tag">Wisdom</div>
+      <div class="course-name">Bhagavad Gita Classes</div>
+      <p class="course-desc">Dive deep into the timeless wisdom of the Gita—understand the original Sanskrit text and apply its teachings in modern life.</p>
+      <a href="#contact" class="course-learn">Enquire Now</a>
+    </div>
+
+    <div class="course-card reveal">
+      <span class="course-icon">बाल</span>
+      <div class="course-tag">For Children</div>
+      <div class="course-name">Kids Sanskrit Foundation</div>
+      <p class="course-desc">A joyful introduction to Sanskrit for young learners—building vocabulary, values, and confidence through stories and activities.</p>
+      <a href="#contact" class="course-learn">Enquire Now</a>
+    </div>
+
+    <div class="course-card reveal">
+      <span class="course-icon">वेद</span>
+      <div class="course-tag">Advanced</div>
+      <div class="course-name">Vedic Chanting & Pronunciation</div>
+      <p class="course-desc">Precise Vedic chanting with authentic स्वर (tones) and उच्चारण (pronunciation) guided by expert instruction.</p>
+      <a href="#contact" class="course-learn">Enquire Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits" id="benefits">
+  <div class="benefits-visual">
+    <div class="benefits-mandala"></div>
+    <div class="benefit-pill pill-1">
+      <div class="pill-icon">🧠</div>
+      <span class="pill-text">Improves Memory & Focus</span>
+    </div>
+    <div class="benefit-pill pill-2">
+      <div class="pill-icon">🌿</div>
+      <span class="pill-text">Builds Discipline & संस्कार</span>
+    </div>
+    <div class="benefit-pill pill-3">
+      <div class="pill-icon">🪷</div>
+      <span class="pill-text">Connects with Indian Roots</span>
+    </div>
+    <div class="benefit-pill pill-4">
+      <div class="pill-icon">🎤</div>
+      <span class="pill-text">Boosts Speaking Confidence</span>
+    </div>
+    <div class="benefit-pill pill-5">
+      <div class="pill-icon">✨</div>
+      <span class="pill-text">Spiritual Growth</span>
+    </div>
+  </div>
+
+  <div class="benefits-content reveal">
+    <div class="section-eyebrow">
+      <span>Why Sanskrit?</span>
+    </div>
+    <h2 class="section-title">More Than a Language —<br>A Way of Being</h2>
+    <p class="section-sub">Sanskrit is the mother of all languages and the foundation of Vedic wisdom. Learning it transforms not just how you communicate, but how you think, feel, and connect with your heritage.</p>
+
+    <ul class="benefits-list">
+      <li>
+        <div class="benefit-check">✓</div>
+        <span><strong>Sharper Mind:</strong> Sanskrit's structured grammar scientifically improves memory, concentration, and cognitive ability.</span>
+      </li>
+      <li>
+        <div class="benefit-check">✓</div>
+        <span><strong>Deep-rooted संस्कार:</strong> Instil values, discipline, and cultural pride in children and adults alike.</span>
+      </li>
+      <li>
+        <div class="benefit-check">✓</div>
+        <span><strong>Spiritual Connection:</strong> Understand the original Vedas, Upanishads, and Gita in their authentic voice.</span>
+      </li>
+      <li>
+        <div class="benefit-check">✓</div>
+        <span><strong>Confident Communication:</strong> Improve public speaking, vocabulary, and overall language skills.</span>
+      </li>
+      <li>
+        <div class="benefit-check">✓</div>
+        <span><strong>Cultural Pride:</strong> Reconnect with 5,000 years of India's unbroken civilisational legacy.</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="method" id="method">
+  <div class="method-header reveal">
+    <p class="eyebrow-text" style="font-size:11px;letter-spacing:4px;color:var(--saffron);margin-bottom:14px;">Our Approach</p>
+    <h2 class="section-title">Traditional Wisdom,<br>Modern Pedagogy</h2>
+  </div>
+
+  <div class="method-grid">
+    <div class="method-item reveal">
+      <div class="method-num">01</div>
+      <div class="method-devanagari">उच्चारण</div>
+      <div class="method-title">Pronunciation First</div>
+      <p class="method-desc">Every lesson begins with correct उच्चारण (pronunciation). The sacred sounds of Sanskrit carry vibrational power — we get them right from day one.</p>
+    </div>
+    <div class="method-item reveal">
+      <div class="method-num">02</div>
+      <div class="method-devanagari">अर्थ</div>
+      <div class="method-title">Meaning & Context</div>
+      <p class="method-desc">We go beyond rote learning — every word, shloka, and mantra is understood in depth, connecting ancient अर्थ (meaning) with your daily life.</p>
+    </div>
+    <div class="method-item reveal">
+      <div class="method-num">03</div>
+      <div class="method-devanagari">प्रयोग</div>
+      <div class="method-title">Practical Application</div>
+      <p class="method-desc">Sanskrit comes alive through practical प्रयोग (usage). Our hybrid traditional-modern methodology makes every student conversationally confident.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section class="audience">
+  <div class="reveal" style="text-align:center;">
+    <p class="eyebrow-text" style="font-size:11px;letter-spacing:4px;color:var(--light-gold);margin-bottom:14px;opacity:0.7;">Who Is This For?</p>
+    <h2 class="section-title">Sanskrit is for <em style="font-style:italic;color:var(--gold);">Everyone</em></h2>
+    <p class="section-sub" style="margin:0 auto;">Whether you are a curious child, a devoted parent, a spiritual seeker, or someone looking to reconnect with Indian heritage — there is a path here for you.</p>
+  </div>
+
+  <div class="audience-grid">
+    <div class="audience-card reveal">
+      <div class="audience-icon">📚</div>
+      <div class="audience-name">School Students</div>
+      <p class="audience-desc">Build a strong Sanskrit foundation that enhances academic performance and opens doors to Vedic knowledge.</p>
+    </div>
+    <div class="audience-card reveal">
+      <div class="audience-icon">👨‍👩‍👧</div>
+      <div class="audience-name">Parents & Families</div>
+      <p class="audience-desc">Enrol your children in संस्कार classes that nurture values, culture, and discipline from a young age.</p>
+    </div>
+    <div class="audience-card reveal">
+      <div class="audience-icon">🧘</div>
+      <div class="audience-name">Spiritual Seekers</div>
+      <p class="audience-desc">Deepen your sadhana by understanding the original language of the Vedas, Upanishads, and Bhagavad Gita.</p>
+    </div>
+    <div class="audience-card reveal">
+      <div class="audience-icon">🏛️</div>
+      <div class="audience-name">Adults & Professionals</div>
+      <p class="audience-desc">Reconnect with your roots, improve memory, and enrich your inner life — it is never too late to begin.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust" id="trust">
+  <div class="reveal">
+    <p class="eyebrow-text" style="font-size:11px;letter-spacing:4px;color:var(--saffron);margin-bottom:14px;">Trusted in Surat</p>
+    <h2 class="section-title">Why Families Choose Us</h2>
+    <p class="section-sub" style="margin:0 auto;">We combine the depth of traditional gurukul methods with the accessibility of modern teaching — making Sanskrit approachable, meaningful, and transformative.</p>
+  </div>
+
+  <div class="trust-badges">
+    <div class="trust-badge reveal">
+      <div class="badge-icon">🏆</div>
+      <div class="badge-text">
+        Trusted by 100+ Students
+        <span>in Surat, Gujarat</span>
+      </div>
+    </div>
+    <div class="trust-badge reveal">
+      <div class="badge-icon">🎁</div>
+      <div class="badge-text">
+        Free Demo Class
+        <span>No commitment required</span>
+      </div>
+    </div>
+    <div class="trust-badge reveal">
+      <div class="badge-icon">👁️</div>
+      <div class="badge-text">
+        Personal Attention
+        <span>Expert guidance for every student</span>
+      </div>
+    </div>
+    <div class="trust-badge reveal">
+      <div class="badge-icon">🕉️</div>
+      <div class="badge-text">
+        Traditional + Modern
+        <span>Hybrid teaching methodology</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-devanagari">आइए, संस्कृत सीखें</div>
+  <h2 class="section-title">Begin Your Vedic Journey<br>Today</h2>
+  <p class="section-sub">Your first class is free. Experience the transformative power of Sanskrit with expert, personal guidance — right here in Surat.</p>
+  <div class="cta-buttons">
+    <a href="tel:+91XXXXXXXXXX" class="btn-white">📞 Book Free Demo Class</a>
+    <a href="https://wa.me/91XXXXXXXXXX" class="btn-outline-white">💬 WhatsApp Us</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-emblem" style="margin-bottom:16px;">ॐ</div>
+      <div class="footer-brand-name">Divya Jyoti Sanskritam</div>
+      <p class="footer-tagline">Sanskrit & Vedic Learning Institute, Surat — reviving the ancient language for a modern world.</p>
+    </div>
+    <div class="footer-contact">
+      <div class="footer-contact-title">Contact Us</div>
+      <p>
+        📍 Surat, Gujarat<br>
+        📞 +91 XXXXX XXXXX<br>
+        💬 WhatsApp Available<br>
+        🕐 Mon – Sat · 9 AM – 7 PM
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Divya Jyoti Sanskritam. All rights reserved.</p>
+    <p class="footer-quote">"सा विद्या या विमुक्तये"</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger sibling reveals
+  document.querySelectorAll('.courses-grid, .audience-grid, .trust-badges, .method-grid').forEach(grid => {
+    grid.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = `${i * 0.1}s`;
+    });
+  });
+</script>
+
+</body>
+</html>
